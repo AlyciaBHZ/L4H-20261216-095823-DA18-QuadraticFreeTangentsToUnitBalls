@@ -1,0 +1,90 @@
+{
+  "clauses": [
+    {
+      "excerpt": "\\Omega(n^2)",
+      "id": "power",
+      "lean_fragment": "b * (n : ℝ)^2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "lower bound",
+      "id": "lower",
+      "lean_fragment": "∃ b : ℝ, 0 < b",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "can be achieved",
+      "id": "exists",
+      "lean_fragment": "∃ c : Fin n → Point61",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-ee3fb161a22ad3cf68c017307b49fef0a800a75c",
+  "reading": {
+    "en": {
+      "contribution": "The quadratic lower bound permits overlapping balls.",
+      "credit": "Agarwal, Aronov, Koltun and Sharir report the quadratic lower bound on page 249. TOPP describes a construction using overlapping pairs.",
+      "motivation": "The statement asks for growth of the extremal count. The illustrated pairs in TOPP motivate the exponent. The target requires general position even if a construction needs perturbing.",
+      "statement": "For some $b>0$ and all sufficiently large $n$, there are $n$ unit balls in general position with at least $bn^2$ free tangents.",
+      "title": "Quadratically many free tangents to unit balls"
+    },
+    "zh": {
+      "contribution": "允许球互相重叠时可以达到平方量级的下界。",
+      "credit": "Agarwal、Aronov、Koltun 和 Sharir 在第 249 页给出二次下界的记录。TOPP 用相交球对说明构造。",
+      "motivation": "相交球对的构造提示二次增长，还需满足一般位置。",
+      "statement": "存在常数 $b>0$，使每个充分大的 $n$ 都有一组处于一般位置的 $n$ 个单位球，至少有 $bn^2$ 条自由公切线。",
+      "title": "单位球可有平方量级的自由公切线"
+    }
+  },
+  "repository": "lean4human/L4H-20261216-095823-DA18-QuadraticFreeTangentsToUnitBalls",
+  "review_scope": {
+    "boundary_cases": "Tangency requires a singleton intersection with a closed ball. A secant has more than one point. Each of the remaining closed balls must be entirely missed.",
+    "correspondence": {
+      "conclusion": "The quadratic lower bound permits overlapping balls.",
+      "correspondence": "The statement asks for growth of the extremal count. The illustrated pairs in TOPP motivate the exponent. The target requires general position even if a construction needs perturbing.",
+      "definitions": "The range of an affine parametrization with a nonzero direction is a line. Set equality identifies different origins and both directions. Squared Euclidean distance defines the closed unit ball.",
+      "hypotheses": "A free tangent is an unoriented affine line in real three-space meeting four distinct closed unit balls in one point each and missing all remaining balls. General position means only finitely many common tangent lines for each four balls and no common tangent for any five.",
+      "reviewer": "site-review-dyYJ_0V9fR7UU1Rbk1GZW8vYDXJ9Xc5Q6ZOh0PTnbFs",
+      "scope": "Use the two hypotheses on page 234 of the source cited by TOPP. The counted set is a subset of the finite union of the common tangent sets indexed by all four-element subsets. Its natural cardinality is therefore valid.",
+      "source_statement": "For some $b>0$ and all sufficiently large $n$, there are $n$ unit balls in general position with at least $bn^2$ free tangents."
+    },
+    "dependencies": "Finite subsets of indices, affine parametrization, finite set cardinality and real arithmetic.",
+    "domains": "Distinct centers indexed by a finite type, triples of real coordinates, and lines as sets of points.",
+    "nonvacuity": "Any finite number of centers can be placed on a sufficiently dilated finite subarc of a parabola so that no line meets three balls. Each triple has positive minimum strip width in its plane, and there are only finitely many triples.",
+    "preparer": "site-publication-ee3fb161a22ad3cf68c017307b49fef0a800a75c",
+    "reviewer": "site-review-dyYJ_0V9fR7UU1Rbk1GZW8vYDXJ9Xc5Q6ZOh0PTnbFs",
+    "source_sha256": "2666491e486a5f8bd1a86d4ec3e208370eb89c2549701f691bbf08add723434b",
+    "target_digest": "e10bcab781e504c859d0ef9bf3d9216ac46fd81d7184f479a3cda0878cc0ffba"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Pankaj K. Agarwal",
+      "Boris Aronov",
+      "Vladlen Koltun",
+      "Micha Sharir"
+    ],
+    "locator": "Problem 61, Partial and Related Results, quadratic lower bound",
+    "path": "README.md",
+    "prior_credit": "Agarwal, Aronov, Koltun and Sharir report the quadratic lower bound on page 249. TOPP describes a construction using overlapping pairs.",
+    "revision": "ee3fb161a22ad3cf68c017307b49fef0a800a75c",
+    "sha256": "2666491e486a5f8bd1a86d4ec3e208370eb89c2549701f691bbf08add723434b"
+  },
+  "source_digest": "2666491e486a5f8bd1a86d4ec3e208370eb89c2549701f691bbf08add723434b",
+  "sources": {
+    "README.md": {
+      "sha256": "2666491e486a5f8bd1a86d4ec3e208370eb89c2549701f691bbf08add723434b"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Analysis.SpecialFunctions.Pow.Real\nimport Mathlib.Data.Set.Card\n\nabbrev Point61 := ℝ × ℝ × ℝ\n\ndef ball61 (c : Point61) : Set Point61 :=\n  {p | (p.1-c.1)^2 + (p.2.1-c.2.1)^2 + (p.2.2-c.2.2)^2 ≤ 1}\n\ndef line61 (L : Set Point61) : Prop :=\n  ∃ p v : Point61, v ≠ 0 ∧ L = Set.range (fun t : ℝ => p + t • v)\n\ndef tangent61 (c : Point61) (L : Set Point61) : Prop :=\n  ∃! p, p ∈ L ∧ p ∈ ball61 c\n\ndef general61 {n : ℕ} (c : Fin n → Point61) : Prop :=\n  Function.Injective c ∧\n  (∀ I : Finset (Fin n), I.card = 4 →\n    {L | line61 L ∧ ∀ i ∈ I, tangent61 (c i) L}.Finite) ∧\n  ∀ L, line61 L → ∀ I : Finset (Fin n), I.card = 5 →\n    ¬ ∀ i ∈ I, tangent61 (c i) L\n\ndef free61 {n : ℕ} (c : Fin n → Point61) : Set (Set Point61) :=\n  {L | line61 L ∧ ∃ I : Finset (Fin n), I.card = 4 ∧\n    (∀ i ∈ I, tangent61 (c i) L) ∧\n    ∀ i, i ∉ I → Disjoint L (ball61 (c i))}\n\ndef wishpool_target_prop : Prop :=\n  ∃ b : ℝ, 0 < b ∧ ∃ N : ℕ, ∀ n : ℕ, N ≤ n →\n    ∃ c : Fin n → Point61, general61 c ∧\n      b * (n : ℝ)^2 ≤ ((free61 c).ncard : ℝ)",
+    "state": "preparing",
+    "target_digest": "e10bcab781e504c859d0ef9bf3d9216ac46fd81d7184f479a3cda0878cc0ffba"
+  },
+  "target_id": "proposition"
+}
