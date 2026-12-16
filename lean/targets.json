@@ -9,5 +9,36 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261216-095823-DA18-QuadraticFreeTangentsToUnitBalls",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "state": "preparing",
+      "target_digest": "e10bcab781e504c859d0ef9bf3d9216ac46fd81d7184f479a3cda0878cc0ffba",
+      "source": {
+        "revision": "ee3fb161a22ad3cf68c017307b49fef0a800a75c",
+        "path": "README.md",
+        "sha256": "2666491e486a5f8bd1a86d4ec3e208370eb89c2549701f691bbf08add723434b",
+        "authors": [
+          "Pankaj K. Agarwal",
+          "Boris Aronov",
+          "Vladlen Koltun",
+          "Micha Sharir"
+        ],
+        "locator": "Problem 61, Partial and Related Results, quadratic lower bound",
+        "prior_credit": "Agarwal, Aronov, Koltun and Sharir report the quadratic lower bound on page 249. TOPP describes a construction using overlapping pairs."
+      },
+      "reading": {
+        "en": {
+          "statement": "For some $b>0$ and all sufficiently large $n$, there are $n$ unit balls in general position with at least $bn^2$ free tangents.",
+          "title": "Quadratically many free tangents to unit balls",
+          "value": "The quadratic lower bound permits overlapping balls."
+        },
+        "zh": {
+          "statement": "存在常数 $b>0$，使每个充分大的 $n$ 都有一组处于一般位置的 $n$ 个单位球，至少有 $bn^2$ 条自由公切线。",
+          "title": "单位球可有平方量级的自由公切线",
+          "value": "允许球互相重叠时可以达到平方量级的下界。"
+        }
+      }
+    }
+  }
 }
