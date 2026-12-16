@@ -12,21 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "written-result",
-      "state": "preparing",
-      "target_digest": "e10bcab781e504c859d0ef9bf3d9216ac46fd81d7184f479a3cda0878cc0ffba",
-      "source": {
-        "revision": "ee3fb161a22ad3cf68c017307b49fef0a800a75c",
-        "path": "README.md",
-        "sha256": "2666491e486a5f8bd1a86d4ec3e208370eb89c2549701f691bbf08add723434b",
-        "authors": [
-          "Pankaj K. Agarwal",
-          "Boris Aronov",
-          "Vladlen Koltun",
-          "Micha Sharir"
-        ],
-        "locator": "Problem 61, Partial and Related Results, quadratic lower bound",
-        "prior_credit": "Agarwal, Aronov, Koltun and Sharir report the quadratic lower bound on page 249. TOPP describes a construction using overlapping pairs."
-      },
       "reading": {
         "en": {
           "statement": "For some $b>0$ and all sufficiently large $n$, there are $n$ unit balls in general position with at least $bn^2$ free tangents.",
@@ -38,7 +23,46 @@
           "title": "单位球可有平方量级的自由公切线",
           "value": "允许球互相重叠时可以达到平方量级的下界。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "Tangency requires a singleton intersection with a closed ball. A secant has more than one point. Each of the remaining closed balls must be entirely missed.",
+        "correspondence": {
+          "conclusion": "The quadratic lower bound permits overlapping balls.",
+          "correspondence": "The statement asks for growth of the extremal count. The illustrated pairs in TOPP motivate the exponent. The target requires general position even if a construction needs perturbing.",
+          "definitions": "The range of an affine parametrization with a nonzero direction is a line. Set equality identifies different origins and both directions. Squared Euclidean distance defines the closed unit ball.",
+          "hypotheses": "A free tangent is an unoriented affine line in real three-space meeting four distinct closed unit balls in one point each and missing all remaining balls. General position means only finitely many common tangent lines for each four balls and no common tangent for any five.",
+          "reviewer": "site-review-dyYJ_0V9fR7UU1Rbk1GZW8vYDXJ9Xc5Q6ZOh0PTnbFs",
+          "scope": "Use the two hypotheses on page 234 of the source cited by TOPP. The counted set is a subset of the finite union of the common tangent sets indexed by all four-element subsets. Its natural cardinality is therefore valid.",
+          "source_statement": "For some $b>0$ and all sufficiently large $n$, there are $n$ unit balls in general position with at least $bn^2$ free tangents."
+        },
+        "dependencies": "Finite subsets of indices, affine parametrization, finite set cardinality and real arithmetic.",
+        "domains": "Distinct centers indexed by a finite type, triples of real coordinates, and lines as sets of points.",
+        "evidence": {
+          "audit_sha256": "8a41b2eed39d2d161416d55fbc22939c6507f666a7e6d8d4fd63190225f8baea",
+          "owner_pull_request": 1,
+          "proposal_sha256": "a4afb6698fb2b2d462a26595956d82335aadbaf75d40bb970b27dad6595fb48f"
+        },
+        "nonvacuity": "Any finite number of centers can be placed on a sufficiently dilated finite subarc of a parabola so that no line meets three balls. Each triple has positive minimum strip width in its plane, and there are only finitely many triples.",
+        "preparer": "site-publication-ee3fb161a22ad3cf68c017307b49fef0a800a75c",
+        "reviewer": "site-review-dyYJ_0V9fR7UU1Rbk1GZW8vYDXJ9Xc5Q6ZOh0PTnbFs",
+        "source_sha256": "2666491e486a5f8bd1a86d4ec3e208370eb89c2549701f691bbf08add723434b",
+        "target_digest": "e10bcab781e504c859d0ef9bf3d9216ac46fd81d7184f479a3cda0878cc0ffba"
+      },
+      "source": {
+        "authors": [
+          "Pankaj K. Agarwal",
+          "Boris Aronov",
+          "Vladlen Koltun",
+          "Micha Sharir"
+        ],
+        "locator": "Problem 61, Partial and Related Results, quadratic lower bound",
+        "path": "README.md",
+        "prior_credit": "Agarwal, Aronov, Koltun and Sharir report the quadratic lower bound on page 249. TOPP describes a construction using overlapping pairs.",
+        "revision": "ee3fb161a22ad3cf68c017307b49fef0a800a75c",
+        "sha256": "2666491e486a5f8bd1a86d4ec3e208370eb89c2549701f691bbf08add723434b"
+      },
+      "state": "ready",
+      "target_digest": "e10bcab781e504c859d0ef9bf3d9216ac46fd81d7184f479a3cda0878cc0ffba"
     }
   }
 }
